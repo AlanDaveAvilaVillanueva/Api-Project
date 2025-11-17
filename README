@@ -1,0 +1,88 @@
+# SystemEmployes
+
+> Sistema de gestión de empleados — Proyecto POO (Python)
+
+Descripción
+- Proyecto de gestión de empleados con autenticación, persistencia y una interfaz sencilla.
+- Hecho en Python. Contiene módulos para API, autenticación, base de datos, modelos y UI (CLI/flow simple).
+
+Estructura del repositorio
+
+```
+SystemEmployes/
+  src/
+    main.py
+    api/
+      api_client.py
+      deserializer.py
+    auth/
+      auth_service.py
+      security_utils.py
+    database/
+      database.py
+    models/
+      BaseModel.py
+      Indicador.py
+      Models.py
+      User.py
+    ui/
+      departamento.py
+      empleado.py
+      frontend.py
+      login.py
+      menu.py
+      proyecto.py
+    utils/
+      common.py
+      model.py
+  tests/
+    test.py
+  README.md
+```
+
+Requisitos
+- Python 3.8+ (se recomienda 3.10+)
+- Dependencias principales: `bcrypt` (para hashing de contraseñas)
+
+Instalación rápida
+
+1. (Opcional) Crear y activar un entorno virtual:
+
+```powershell
+python -m venv .venv
+; .\.venv\Scripts\Activate.ps1
+```
+
+2. Instalar dependencias (ejemplo mínimo):
+
+```powershell
+pip install bcrypt
+```
+
+Ejecución
+
+- Ejecutar la aplicación principal:
+
+```powershell
+python src\main.py
+```
+
+- Ejecutar tests (si usas `pytest`):
+
+```powershell
+pip install pytest
+pytest
+```
+
+Notas de uso
+- El proyecto incluye módulos para autenticación (`src/auth`), acceso a datos (`src/database`) y vistas/entradas básicas en `src/ui`.
+- Si la aplicación requiere configuración (por ejemplo, ruta de base de datos), revisa `src/database/database.py` y `src/auth/security_utils.py`.
+
+UF, IVP, UTM → se consultan por año.
+
+IPC → se consulta como mensual con serie reciente.
+
+DÓLAR, EURO → diarios (serie reciente si el rango es corto; por año si es largo).
+
+IPC y UTM → el rango que pongas se adapta siempre al mes completo del date_from
+(así nunca te quedas sin dato aunque pongas 15–16 del mes).
