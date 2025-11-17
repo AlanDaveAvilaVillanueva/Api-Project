@@ -3,6 +3,7 @@ from database import conexionDB
 from ui.empleado import agregar_empleado, refrescar_empleados as refrescar_empleados_ui, asignarEmpleadoAProyecto, asignarEmpleadoADepartamento
 from ui.departamento import agregar_departamento, refrescar_departamentos as refrescar_departamentos_ui
 from ui.proyecto import agregar_proyecto, refrescar_proyectos as refrescar_proyectos_ui
+from ui.indicador import consultar_indicador
 
 class App(tk.Tk):
 	"""Pantalla principal que contiene el sidebar (no cambia)."""
@@ -43,6 +44,8 @@ class App(tk.Tk):
 
 		ttk.Button(panel_control, text='Asignar seleccionado → Proyecto', style='Accent.TButton', command=lambda: asignarEmpleadoAProyecto(self)).pack(fill=tk.X, pady=(0, 8))
 		ttk.Button(panel_control, text='Asignar seleccionado → Departamento', style='Accent.TButton', command=lambda: asignarEmpleadoADepartamento(self)).pack(fill=tk.X, pady=(0, 8))
+		ttk.Separator(panel_control, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=6)
+		ttk.Button(panel_control, text='Consultar Indicador (API)', style='Accent.TButton', command=lambda: consultar_indicador(self)).pack(fill=tk.X, pady=(0, 8))
 
 		pestanias = ttk.Notebook(panel_contenido)
 		pestanias.pack(fill=tk.BOTH, expand=True)
@@ -50,10 +53,12 @@ class App(tk.Tk):
 		self.tab_emp = ttk.Frame(pestanias)
 		self.tab_dept = ttk.Frame(pestanias)
 		self.tab_proj = ttk.Frame(pestanias)
+		self.tab_ind = ttk.Frame(pestanias)
 
 		pestanias.add(self.tab_emp, text="Empleados")
 		pestanias.add(self.tab_dept, text="Departamentos")
 		pestanias.add(self.tab_proj, text="Proyectos")
+		pestanias.add(self.tab_ind, text="Indicadores")
 
 		def crear_tabla(padre, columnas, encabezados):
 			tabla = ttk.Treeview(padre, columns=columnas, show='headings')
@@ -72,6 +77,27 @@ class App(tk.Tk):
 
 		self.tree_departamentos = crear_tabla(self.tab_dept, ('id', 'nombre', 'manager'), ('ID', 'Nombre', 'Manager'))
 		self.tree_proyectos = crear_tabla(self.tab_proj, ('id', 'nombre', 'fecha_inicio'), ('ID', 'Nombre', 'Fecha inicio'))
+
+		# Frame para indicadores con instrucciones
+		frame_indicadores = ttk.Frame(self.tab_ind, padding=20)
+		frame_indicadores.pack(fill=tk.BOTH, expand=True)
+		
+		ttk.Label(frame_indicadores, text="Consulta de Indicadores Económicos", font=('Segoe UI', 14, 'bold')).pack(pady=10)
+		
+		info_text = """Haz clic en el botón 'Consultar Indicador (API)' en el panel de control para:
+
+• Consultar indicadores económicos (UF, IVP, UTM, IPC, DÓLAR, EURO)
+• Obtener el último valor disponible
+• Consultar valores por fecha específica
+• Consultar rangos de fechas
+
+Reglas de consulta:
+• UF, IVP, UTM → se consultan por año
+• IPC → se consulta como mensual con serie reciente
+• DÓLAR, EURO → diarios (serie reciente si el rango es corto; por año si es largo)
+• IPC y UTM → el rango se adapta siempre al mes completo del date_from"""
+		
+		ttk.Label(frame_indicadores, text=info_text, justify=tk.LEFT, wraplength=400).pack(anchor=tk.W, pady=10)
 
 		try:
 			self.refrescar_empleados()
